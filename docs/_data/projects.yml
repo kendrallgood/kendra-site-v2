@@ -400,3 +400,30 @@ projects:
       - url: "/assets/images/projects/ss28/yard-icon/16.webp"
       - url: "/assets/images/projects/ss28/yard-icon/17.webp"
       - url: "/assets/images/projects/ss28/yard-icon/18.webp"
+  - title: Sock Trainer
+    category: footwear
+    project_url: "/private/"
+    hover_color: "#b8b8b8"
+    year: 2026
+    spotlight_image_url: "/assets/images/projects/placeholders/blank-tile.webp"
+    cutout_image_url: "/assets/images/projects/placeholders/blank-tile.webp"
+    images:
+      - url: "/assets/images/projects/placeholders/blank-tile.webp"
+  - title: Studio Trainer
+    category: footwear
+    project_url: "/private/"
+    hover_color: "#b8b8b8"
+    year: 2026
+    spotlight_image_url: "/assets/images/projects/placeholders/blank-tile.webp"
+    cutout_image_url: "/assets/images/projects/placeholders/blank-tile.webp"
+    images:
+      - url: "/assets/images/projects/placeholders/blank-tile.webp"
+  - title: UA x Soar Collab
+    category: footwear
+    project_url: "/private/"
+    hover_color: "#b8b8b8"
+    year: 2026
+    spotlight_image_url: "/assets/images/projects/placeholders/blank-tile.webp"
+    cutout_image_url: "/assets/images/projects/placeholders/blank-tile.webp"
+    images:
+      - url: "/assets/images/projects/placeholders/blank-tile.webp"

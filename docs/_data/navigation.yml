@@ -6,7 +6,7 @@ main:
     url: /projects/
     nav-class-name: "kendra-nav-projects"
   - title: "Other Works"
-    url: /other-works/
+    url: /works/
     nav-class-name: "kendra-nav-other-works"
   - title: "Resume"
     url: /resume/

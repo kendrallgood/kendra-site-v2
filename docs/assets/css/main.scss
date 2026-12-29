@@ -11,7 +11,7 @@ $fade-in-length: .5s;
 $hover-overlay-color: rgba(0, 0, 0, 0.75);
 $hover-overlay-text: #ffffff;
 $normal-font-size: 16px;
-$masthead-links-hover-color: teal;
+$masthead-links-hover-color: #e9ffae;
 
 // SITE WIDE STYLING
 body {
@@ -83,21 +83,36 @@ body:not(.kendra-project-page):not(:has(.pan-viewport)):not(:has(#hero-canvas)) 
     top: 0;
     left: 0;
     right: 0;
-    // An opaque band in the grey page texture (with the same light wash as the
-    // project pages), so tiles and photos slide beneath the header.
-    background-image: linear-gradient(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.35)), url('/assets/images/textures/projects_background_76_tile.webp');
+    // A solid band in the same grey as the page, so tiles and photos slide beneath it
+    // and the header reads as part of the page. The texture is partly transparent,
+    // so it sits on an opaque grey base.
+    background-color: #b8b8b8;
+    background-image: url('/assets/images/textures/projects_background_76_tile.webp');
     background-size: auto;
-    background-position: center;
+    background-position: 0 0;
     background-repeat: repeat;
     background-attachment: fixed;
 }
+// The band fades out below the header, the same as the Projects filter band,
+// so content softens into the page instead of stopping at a hard edge.
+body:not(.kendra-project-page):not(:has(.pan-viewport)):not(:has(#hero-canvas)) .masthead::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 90px;
+    pointer-events: none;
+    background-image: url('/assets/images/textures/projects_background_76_tile.webp');
+    background-size: auto;
+    background-position: 0 0;
+    background-repeat: repeat;
+    background-attachment: fixed;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
+}
 body:not(.kendra-project-page):not(:has(.pan-viewport)):not(:has(#hero-canvas)) {
     padding-top: 56px;
-}
-// Pages with the forest backdrop (Projects, About, Other Works, Resume) get the
-// same forest band in the header; other pages keep the grey band above.
-body.float-page:not(.kendra-project-page):not(:has(.pan-viewport)):not(:has(#hero-canvas)) .masthead {
-    background-image: url('/assets/images/textures/forest-green.webp');
 }
 // The nav sits on the debossed header bar, so it has no background of its own.
 .masthead #site-nav,
@@ -189,7 +204,7 @@ body.float-page:not(.kendra-project-page):not(:has(.pan-viewport)):not(:has(#her
 .masthead .masthead__menu-item a:hover,
 .masthead .kendra-link:hover,
 .masthead .site-title:hover {
-  color: #e24f4b !important;
+  color: #e9ffae !important;
 }
 // The mobile menu drops down on a white panel, so its links are black.
 .greedy-nav .hidden-links a,
@@ -254,21 +269,22 @@ body:has(#float-field) .float-backdrop__grain {
   display: none;
 }
 
-// Forest photo background on every page except the landing page.
+// Grey tile background on every page except the landing page, tiled at its
+// natural size from the top-left, the same as the Shadow Elite page.
 // The landing page keeps its own background above.
 body:not(:has(#hero-canvas)) {
-  background-color: #cfd8dc;
-  background-image: url('/assets/images/textures/forest-green.webp');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
+  background-color: #b8b8b8;
+  background-image: url('/assets/images/textures/projects_background_76_tile.webp');
+  background-size: auto;
+  background-position: 0 0;
+  background-repeat: repeat;
+  background-attachment: scroll;
 }
 body:not(:has(#hero-canvas)) .float-backdrop {
-  background-image: url('/assets/images/textures/forest-green.webp');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  background-image: url('/assets/images/textures/projects_background_76_tile.webp');
+  background-size: auto;
+  background-position: 0 0;
+  background-repeat: repeat;
 }
 body:not(:has(#hero-canvas)) .float-backdrop__base,
 body:not(:has(#hero-canvas)) .float-backdrop__grain {
@@ -618,8 +634,8 @@ body:has(.square-photos) .filmstrip-item {
   cursor: pointer;
 }
 .booklet-open:hover {
-  color: #e86e49;
-  border-color: #e86e49;
+  color: #e9ffae;
+  border-color: #e9ffae;
 }
 
 .booklet-wrap {
@@ -1786,15 +1802,15 @@ body:has(#float-field) .float-backdrop__tint {
 .float-page .projects-filter {
   position: sticky;
   top: 56px; // sits just below the locked header, not under it
-  z-index: 3;
+  z-index: 5; // above the header's fade, so the buttons stay at full strength
   gap: 10px; // the two buttons are separate boxes
   // An opaque band in the same texture as the page behind it, fixed to the
   // screen, so the tiles slide under it and disappear instead of showing
   // through behind the buttons.
-  background-image: url('/assets/images/textures/forest-green.webp');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  background-image: url('/assets/images/textures/projects_background_76_tile.webp');
+  background-size: auto;
+  background-position: 0 0;
+  background-repeat: repeat;
   background-attachment: fixed;
 }
 // The band fades out below the buttons, so tiles soften into the page
@@ -1807,10 +1823,10 @@ body:has(#float-field) .float-backdrop__tint {
   top: 100%;
   height: 90px;
   pointer-events: none;
-  background-image: url('/assets/images/textures/forest-green.webp');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  background-image: url('/assets/images/textures/projects_background_76_tile.webp');
+  background-size: auto;
+  background-position: 0 0;
+  background-repeat: repeat;
   background-attachment: fixed;
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
@@ -1846,16 +1862,16 @@ body:has(#float-field) .float-backdrop__tint {
     text-underline-offset: 3px;
   }
 
-  // The selected button stays light orange-red; hover still goes full red.
+  // The selected button is deep green; hover turns it the landing page's Projects green.
   &.is-active {
-    color: #e24f4b;
-    border-color: #e24f4b;
+    color: #e9ffae;
+    border-color: #e9ffae;
     text-decoration: none;
   }
 
   &:hover {
-    color: #e86e49;
-    border-color: #e86e49;
+    color: #e9ffae;
+    border-color: #e9ffae;
     text-decoration: none;
   }
 
@@ -2103,6 +2119,49 @@ body.footwear-active .float-backdrop::after {
   color: #fff;
   opacity: 0.85;
   margin: 0 0 1.5em;
+}
+
+// Works hub: two buttons in the Projects button style, one to the older works and
+// one to the password-protected unreleased works.
+.works-hub {
+  padding: 0 0 3em;
+}
+
+.works-hub__filter {
+  position: static;
+  background: none;
+}
+
+// The site sets every link to a light weight, so the link buttons take the
+// Projects button weight back.
+.works-hub .projects-filter__pill {
+  font-weight: 800 !important;
+  text-decoration: none;
+}
+
+// The Unreleased box is taller, with the password note inside it under the label.
+.works-hub__unreleased {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 14px 22px 12px;
+}
+
+.works-hub__label {
+  display: block;
+}
+
+.works-hub__sub {
+  display: block;
+  margin-top: 6px;
+  font-family: 'acumin-variable', sans-serif;
+  font-variation-settings: 'wght' 800, 'wdth' 100, 'slnt' 0;
+  font-weight: 800 !important;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: inherit;
+  opacity: 0.85;
 }
 
 // Password-gated private page: the content is encrypted in the repo and only renders after unlocking.
@@ -2395,7 +2454,7 @@ body.footwear-active .float-backdrop::after {
 }
 
 .other-works__title a:hover {
-  color: #e24f4b;
+  color: #e9ffae;
   text-decoration: underline;
 }
 
@@ -2414,7 +2473,7 @@ body.footwear-active .float-backdrop::after {
 }
 
 .other-works__link:hover {
-  color: #e24f4b;
+  color: #e9ffae;
   text-decoration: underline;
 }
 
@@ -2452,7 +2511,12 @@ body.footwear-active .float-backdrop::after {
 .resume-download-btn:hover {
   background: transparent;
   box-shadow: none;
-  color: #e86e49;
+  color: #e9ffae;
+}
+
+// White text on the speckled grey texture: a soft dark shadow keeps it crisp.
+.resume-download-btn {
+  text-shadow: 0 0 4px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 
 .seasonal-trend-page {
