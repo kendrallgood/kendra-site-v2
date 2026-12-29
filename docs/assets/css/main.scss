@@ -2166,7 +2166,7 @@ body.footwear-active .float-backdrop::after {
 
 // Password-gated private page: the content is encrypted in the repo and only renders after unlocking.
 .private-page {
-  max-width: 720px;
+  max-width: 1400px;
   margin: 0 auto;
   padding: 2em 1.5em 3em;
 }
@@ -2221,6 +2221,83 @@ body.footwear-active .float-backdrop::after {
 .private-content {
   color: #fff;
   line-height: 1.6;
+}
+
+// Unlocked project tiles: square photos in a grid, labelled underneath.
+// Same column rule as the Projects grid: four across on wide screens, then three, then two.
+.private-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 2em;
+}
+
+@media (max-width: 1099px) {
+  .private-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+// Same tile style as the Projects footwear tiles: rounded, greyscale, a fog
+// layer, and a label that shows on hover.
+.private-tile {
+  position: relative;
+  margin: 0;
+}
+
+.private-tile img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 30%;
+  filter: grayscale(1) contrast(1.3) brightness(0.95);
+}
+
+.private-tile figcaption {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 70%;
+  z-index: 2;
+  text-align: center;
+  font-family: 'acumin-variable', sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6), 0 0 10px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.private-tile:hover figcaption {
+  opacity: 1;
+}
+
+// Touch screens have no hover, so the labels always show there.
+@media (hover: none) {
+  .private-tile figcaption {
+    opacity: 1;
+  }
+}
+
+.private-tile__title {
+  display: block;
+  font-weight: 600;
+}
+
+.private-tile__year {
+  display: block;
+  opacity: 0.7;
+}
+
+@media (max-width: 767px) {
+  .private-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
 }
 
 // Scrapbook layering: prints overlap, sit at slight angles, and stack in varied order.
