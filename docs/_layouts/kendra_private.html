@@ -1,0 +1,69 @@
+---
+layout: kendra_default
+---
+{% include float-backdrop.html %}
+<div class="private-page">
+  <h1 class="other-works__heading">Private</h1>
+
+  <form class="private-form" id="private-form" autocomplete="off">
+    <label class="private-form__label" for="private-pass">Password</label>
+    <div class="private-form__row">
+      <input class="private-form__input" id="private-pass" type="password" required>
+      <button class="private-form__button" type="submit">Unlock</button>
+    </div>
+    <p class="private-form__error" id="private-error" role="alert" hidden>That password didn't open this page.</p>
+  </form>
+
+  <div class="private-content" id="private-content" hidden></div>
+</div>
+
+<script>
+  (function () {
+    var form = document.getElementById('private-form');
+    var input = document.getElementById('private-pass');
+    var error = document.getElementById('private-error');
+    var content = document.getElementById('private-content');
+    var DATA_URL = '{{ "/assets/protected/content.json" | relative_url }}';
+
+    function fromBase64(s) {
+      var bin = atob(s);
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes;
+    }
+
+    async function decrypt(password, data) {
+      var enc = new TextEncoder();
+      var baseKey = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
+      var key = await crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt: fromBase64(data.salt), iterations: data.iterations, hash: 'SHA-256' },
+        baseKey,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['decrypt']
+      );
+      var plain = await crypto.subtle.decrypt(
+        { name: 'AES-GCM', iv: fromBase64(data.iv) },
+        key,
+        fromBase64(data.data)
+      );
+      return new TextDecoder().decode(plain);
+    }
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      error.hidden = true;
+      try {
+        var res = await fetch(DATA_URL);
+        var data = await res.json();
+        content.innerHTML = await decrypt(input.value, data);
+        form.hidden = true;
+        content.hidden = false;
+      } catch (err) {
+        // A wrong password makes AES-GCM decryption fail; show the same message for any failure.
+        error.hidden = false;
+        input.select();
+      }
+    });
+  })();
+</script>

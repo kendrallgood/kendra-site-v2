@@ -6,3 +6,6 @@ _site
 docs/picker.html
 .claude/
 docs/cutouts-preview.html
+
+# Private page source (plaintext, never commit)
+protected-src/
