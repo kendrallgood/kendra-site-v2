@@ -85,6 +85,7 @@ layout: kendra_default
 
     function layout() {
       document.body.classList.toggle('footwear-active', currentCat !== 'textile' && currentCat !== 'development');
+      document.body.classList.toggle('development-active', currentCat === 'development');
       if (designBubble) {
         designBubble.classList.toggle('is-selected', currentCat === 'footwear');
         designBubble.setAttribute('aria-pressed', currentCat === 'footwear' ? 'true' : 'false');

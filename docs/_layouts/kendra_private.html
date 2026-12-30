@@ -54,6 +54,38 @@ layout: kendra_default
       return new TextDecoder().decode(plain);
     }
 
+    // Unlocked tiles open a project view in place. Scripts inside the decrypted
+    // content don't run, so the behaviour lives here.
+    // Opening a project takes over the page: the tile grid and intro line step aside,
+    // and the project shows full width. Close brings them back.
+    function setGridVisible(visible) {
+      content.querySelectorAll('.private-grid, .private-copy').forEach(function (el) { el.hidden = !visible; });
+    }
+
+    function showDetail(id) {
+      setGridVisible(false);
+      content.querySelectorAll('.private-detail').forEach(function (d) { d.hidden = d.id !== id; });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function hideDetails() {
+      content.querySelectorAll('.private-detail').forEach(function (d) { d.hidden = true; });
+      setGridVisible(true);
+    }
+
+    function wireDetails() {
+      content.querySelectorAll('[data-private-open]').forEach(function (tile) {
+        var id = tile.getAttribute('data-private-open');
+        tile.addEventListener('click', function () { showDetail(id); });
+        tile.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showDetail(id); }
+        });
+      });
+      content.querySelectorAll('[data-private-close]').forEach(function (btn) {
+        btn.addEventListener('click', hideDetails);
+      });
+    }
+
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
       error.hidden = true;
@@ -63,6 +95,7 @@ layout: kendra_default
         content.innerHTML = await decrypt(input.value, data);
         form.hidden = true;
         content.hidden = false;
+        wireDetails();
       } catch (err) {
         // A wrong password makes AES-GCM decryption fail; show the same message for any failure.
         error.hidden = false;

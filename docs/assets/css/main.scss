@@ -3057,3 +3057,90 @@ body.footwear-active .float-backdrop::after {
   color: #1a1a1a;
   text-decoration: none;
 }
+
+// Project view opened from an unlocked private tile.
+.private-tile--open {
+  cursor: pointer;
+}
+
+.private-detail {
+  margin: 3em 0 2em;
+  color: #fff;
+}
+
+.private-detail__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 1.25em;
+}
+
+.private-detail__title {
+  margin: 0;
+  font-family: 'acumin-variable', sans-serif;
+  font-variation-settings: 'wght' 800, 'wdth' 100, 'slnt' 0;
+  font-weight: 800 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #fff;
+}
+
+.private-detail__year {
+  opacity: 0.7;
+  margin-left: 0.4em;
+}
+
+.private-detail__close {
+  padding: 6px 14px;
+  font-family: 'acumin-variable', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1a1a1a;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #1a1a1a;
+  cursor: pointer;
+
+  &:hover {
+    color: #e9ffae;
+    border-color: #e9ffae;
+  }
+}
+
+.private-detail__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 4em; // room for the fixed Back button below the board
+}
+
+// Development tiles always show their label, like Trend tiles.
+.float-item[data-view="development"] .float-item__label {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+}
+
+// Development tiles get the same rounded square as the footwear and trend tiles.
+.float-item[data-view="development"] .float-item__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 30%;
+}
+
+// The Development tile keeps its colour: the textile greyscale filter is turned off.
+.float-item[data-view="development"] .float-item__img {
+  filter: none;
+}
+
+// Development view: no fade under the filter buttons, so the tile sits clean.
+body.development-active.float-page .projects-filter::after {
+  display: none;
+}
+
+// Development tile text is black, with no white glow.
+.float-item[data-view="development"] .float-item__label {
+  color: #1a1a1a;
+  text-shadow: none;
+}
