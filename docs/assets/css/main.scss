@@ -2825,3 +2825,147 @@ body.footwear-active .float-backdrop::after {
   }
 }
 
+
+// FW Materials hint: clicking the pill draws right-angle arrows from the button's
+// right end to two bubbles, "Development" and "Design". It hides after a few
+// seconds or when another filter is picked.
+.fw-pill {
+  position: relative;
+  display: inline-flex;
+}
+
+.fw-hint {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 2px);
+  width: 120px;
+  height: 80px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 6;
+
+  &.is-on {
+    opacity: 1;
+  }
+}
+
+.fw-hint__arrow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 120px;
+  height: 80px;
+  overflow: visible;
+}
+
+// Same colour as the selected filter button.
+.fw-hint__arrow path {
+  fill: none;
+  stroke: #e9ffae;
+  stroke-width: 1.2;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.fw-hint__head {
+  fill: #e9ffae;
+  stroke: none;
+  stroke-dasharray: none;
+  stroke-dashoffset: 0;
+  opacity: 0;
+}
+
+@keyframes fw-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes fw-fade {
+  to { opacity: 1; }
+}
+
+.fw-hint.is-on .fw-hint__stem {
+  animation: fw-draw 0.25s ease-out 0s forwards;
+}
+
+.fw-hint.is-on .fw-hint__branch {
+  animation: fw-draw 0.25s ease-out 0.25s forwards;
+}
+
+.fw-hint.is-on .fw-hint__head {
+  animation: fw-fade 0.15s ease-out 0.5s forwards;
+}
+
+.fw-hint__bubble {
+  position: absolute;
+  left: 66px;
+  transform: translateY(-50%) scale(0.6);
+  opacity: 0;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: #1a1a1a;
+  color: #e9ffae;
+  font-family: acumin-variable, sans-serif;
+  font-size: 13px;
+  font-weight: 800 !important; // overrides the site-wide link weight
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  pointer-events: auto; // the bubbles are links, even though the arrow itself is not
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  &:hover,
+  &:focus-visible {
+    background: #e9ffae;
+    color: #1a1a1a;
+  }
+}
+
+.fw-hint:not(.is-on) .fw-hint__bubble {
+  pointer-events: none; // hidden bubbles must not catch clicks
+}
+
+.fw-hint__bubble--top {
+  top: 18px;
+}
+
+.fw-hint__bubble--bottom {
+  top: 62px;
+}
+
+@keyframes fw-pop {
+  to {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
+}
+
+.fw-hint.is-on .fw-hint__bubble--top {
+  animation: fw-pop 0.3s cubic-bezier(0.2, 0.8, 0.3, 1) 0.5s forwards;
+}
+
+.fw-hint.is-on .fw-hint__bubble--bottom {
+  animation: fw-pop 0.3s cubic-bezier(0.2, 0.8, 0.3, 1) 0.6s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fw-hint.is-on .fw-hint__arrow path {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+
+  .fw-hint.is-on .fw-hint__head {
+    opacity: 1;
+    animation: none;
+  }
+
+  .fw-hint.is-on .fw-hint__bubble {
+    opacity: 1;
+    animation: none;
+    transform: translateY(-50%);
+  }
+}
