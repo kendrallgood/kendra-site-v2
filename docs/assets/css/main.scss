@@ -2171,51 +2171,116 @@ body.footwear-active .float-backdrop::after {
   padding: 2em 1.5em 3em;
 }
 
+// Access terminal: the password form reads like a low-fi green-on-black
+// login prompt. Scanlines sit over the panel, and the prompt line blinks.
+@keyframes private-blink {
+  50% { opacity: 0; }
+}
+
 .private-form {
-  margin: 0 0 2em;
+  position: relative;
+  max-width: 676px; // 30% larger than 520px
+  // Pushed down so the terminal sits below the faded header.
+  margin: 110px 0 2em;
+  font-family: 'Courier New', ui-monospace, Menlo, monospace;
+  font-weight: 400;
+  color: #e9ffae;
+  background: transparent; // the theme gives every form a light background
+}
+
+.terminal__bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 16px;
+  font-size: 15.6px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  // The tint fades out at the left and right ends. The text is not affected.
+  background: linear-gradient(to right, transparent, rgba(233, 255, 174, 0.24) 8%, rgba(233, 255, 174, 0.24) 92%, transparent);
+  color: #e9ffae;
+  font-weight: 700;
+  border-bottom: 1px solid rgba(233, 255, 174, 0.35);
+}
+
+.terminal__body {
+  padding: 34px 44px 39px;
+  font-size: 19.5px;
+  line-height: 1.7;
+}
+
+.terminal__line {
+  margin: 0 0 0.9em;
+  opacity: 0.85;
+
+  // Blinking block cursor at the end of the system line
+  &::after {
+    content: "_";
+    margin-left: 2px;
+    animation: private-blink 1s steps(1) infinite;
+  }
 }
 
 .private-form__label {
   display: block;
-  color: #fff;
-  font-size: 14px;
-  letter-spacing: 0.05em;
+  margin: 0 0 0.4em;
+  font-size: 18.2px;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  margin-bottom: 0.5em;
+  color: #e9ffae;
 }
 
 .private-form__row {
   display: flex;
-  gap: 10px;
+  align-items: center;
+  gap: 12px;
 }
 
-.private-form__input {
+.private-form .private-form__input {
   flex: 1 1 auto;
   min-width: 0;
-  padding: 10px 12px;
-  font-size: 16px; // 16px stops iOS zooming in on focus
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  background: rgba(255, 255, 255, 0.92);
-  color: #1a1a1a;
+  padding: 5px 0;
+  font: inherit;
+  font-size: 20.8px; // 16px stops iOS zooming in on focus
+  letter-spacing: 0.3em;
+  color: #e9ffae;
+  background-color: transparent;
+  border: 0;
+  border-bottom: 1px dashed rgba(233, 255, 174, 0.5);
   border-radius: 0;
+  outline: none;
+  caret-color: #e9ffae;
+
+  &:focus {
+    border-bottom-color: #e9ffae;
+    box-shadow: 0 1px 0 #e9ffae;
+  }
 }
 
-.private-form__button {
-  padding: 10px 18px;
-  border: none;
-  background: #fff;
-  color: #1a1a1a;
-  font-family: 'acumin-variable', sans-serif;
-  font-weight: 800;
-  letter-spacing: 0.05em;
+.private-form .private-form__button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: 8px 16px;
+  font: inherit;
+  font-size: 16.9px;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
+  color: #e9ffae;
+  background: transparent;
+  border: 1px solid #e9ffae;
+  border-radius: 0;
   cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background: #e9ffae;
+    color: #0b0f0b;
+  }
 }
 
 .private-form__error {
-  color: #fff;
-  opacity: 0.9;
-  margin: 0.75em 0 0;
+  margin: 1em 0 0;
+  font-size: 18.2px;
+  color: #ff8a80;
 }
 
 .private-content {
@@ -2899,9 +2964,13 @@ body.footwear-active .float-backdrop::after {
   animation: fw-fade 0.15s ease-out 0.5s forwards;
 }
 
-.fw-hint__bubble {
+.fw-hint__bubble,
+.fw-hint__bubble:visited {
   position: absolute;
   left: 66px;
+  border: 0;
+  cursor: pointer;
+  line-height: 1.2;
   transform: translateY(-50%) scale(0.6);
   opacity: 0;
   padding: 7px 16px;
@@ -2919,7 +2988,8 @@ body.footwear-active .float-backdrop::after {
   transition: background-color 0.2s ease, color 0.2s ease;
 
   &:hover,
-  &:focus-visible {
+  &:focus-visible,
+  &.is-selected {
     background: #e9ffae;
     color: #1a1a1a;
   }
@@ -2968,4 +3038,22 @@ body.footwear-active .float-backdrop::after {
     animation: none;
     transform: translateY(-50%);
   }
+}
+
+// The FW Materials button fills pale green while the FW page (or Development) is open,
+// the same as the selected Design and Development buttons.
+.projects-filter .fw-pill.is-selected .projects-filter__pill {
+  background: #e9ffae;
+  color: #1a1a1a;
+  border-color: #e9ffae;
+}
+
+// Every selected filter button fills pale green with dark text, like the
+// selected Design and Development buttons. Hover keeps the same fill.
+.float-page .projects-filter__pill.is-active,
+.float-page .projects-filter__pill.is-active:hover {
+  background: #e9ffae;
+  border-color: #e9ffae;
+  color: #1a1a1a;
+  text-decoration: none;
 }

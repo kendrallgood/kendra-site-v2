@@ -2,6 +2,7 @@
 layout: kendra_default
 ---
 {% include float-backdrop.html %}
+{% include project-back.html %}
 
 {% assign dev_items = site.data.development.projects | where_exp: "p", "p.hidden != true" %}
 <div class="float-field" id="float-field">

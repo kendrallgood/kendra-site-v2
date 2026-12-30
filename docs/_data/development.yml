@@ -1,3 +1,7 @@
-# Development page tiles. Same fields as _data/projects.yml.
-# Empty for now: the page shows a "coming soon" line until tiles are added here.
-projects: []
+# Development tiles. Same fields as _data/projects.yml.
+projects:
+  - title: Unreleased Works
+    project_url: "/private/"
+    cutout_image_url: "/assets/images/projects/placeholders/blank-tile.webp"
+    hover_color: "#b8b8b8"
+    year: "Password protected"

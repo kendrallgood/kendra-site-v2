@@ -2,16 +2,20 @@
 layout: kendra_default
 ---
 {% include float-backdrop.html %}
+{% include project-back.html %}
 <div class="private-page">
-  <h1 class="other-works__heading">Private</h1>
 
-  <form class="private-form" id="private-form" autocomplete="off">
-    <label class="private-form__label" for="private-pass">Password</label>
-    <div class="private-form__row">
-      <input class="private-form__input" id="private-pass" type="password" required>
-      <button class="private-form__button" type="submit">Unlock</button>
+  <form class="private-form terminal" id="private-form" autocomplete="off">
+    <div class="terminal__bar"><span>Access terminal</span><span>Locked</span></div>
+    <div class="terminal__body">
+      <p class="terminal__line">&gt; System locked. Enter access code.</p>
+      <label class="private-form__label" for="private-pass">&gt; Access code:</label>
+      <div class="private-form__row">
+        <input class="private-form__input" id="private-pass" type="password" required aria-label="Access code">
+        <button class="private-form__button" type="submit">[ Enter ]</button>
+      </div>
+      <p class="private-form__error" id="private-error" role="alert" hidden>&gt; Access denied. Code not recognised.</p>
     </div>
-    <p class="private-form__error" id="private-error" role="alert" hidden>That password didn't open this page.</p>
   </form>
 
   <div class="private-content" id="private-content" hidden></div>

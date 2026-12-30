@@ -15,8 +15,8 @@ layout: kendra_default
           <path class="fw-hint__head" d="M56 15 L63 20 L56 25 Z"/>
           <path class="fw-hint__head" d="M56 55 L63 60 L56 65 Z"/>
         </svg>
-        <a class="fw-hint__bubble fw-hint__bubble--top" href="{{ site.baseurl }}/development/">Development</a>
-        <a class="fw-hint__bubble fw-hint__bubble--bottom" href="{{ site.baseurl }}/projects/?cat=textile">Design</a>
+        <button class="fw-hint__bubble fw-hint__bubble--top" data-view="development" type="button" aria-pressed="false">Development</button>
+        <button class="fw-hint__bubble fw-hint__bubble--bottom" data-cat="textile" type="button" aria-pressed="false">Design</button>
       </span>
     </span>
     <button class="projects-filter__pill" data-cat="trend" type="button">Trend</button>
@@ -29,6 +29,23 @@ layout: kendra_default
     <a class="float-item{% if project.fade_bottom %} fade-bottom{% endif %}"
        href="{{ site.baseurl }}{{ project.project_url }}"
        data-category="{{ project.category | default: 'textile' }}"
+       data-color="{{ project.hover_color | default: '#9fb8cf' }}">
+      <img class="float-item__img"
+           src="{{ site.baseurl }}{{ project.cutout_image_url | default: project.spotlight_image_url }}"
+           alt="{{ project.title }}" loading="lazy" draggable="false">
+      <span class="float-item__label">
+        <span class="float-item__title">{{ project.title }}</span>
+        <span class="float-item__year">{{ project.year }}</span>
+      </span>
+    </a>
+    {% endunless %}
+    {% endfor %}
+    {% for project in site.data.development.projects %}
+    {% unless project.hidden %}
+    <a class="float-item"
+       href="{{ site.baseurl }}{{ project.project_url }}"
+       data-category="textile"
+       data-view="development"
        data-color="{{ project.hover_color | default: '#9fb8cf' }}">
       <img class="float-item__img"
            src="{{ site.baseurl }}{{ project.cutout_image_url | default: project.spotlight_image_url }}"
@@ -53,11 +70,10 @@ layout: kendra_default
     var empty = document.getElementById('projects-empty');
     var tint = document.getElementById('float-tint');
     var pills = document.querySelectorAll('.projects-filter__pill');
+    var designBubble = document.querySelector('.fw-hint__bubble--bottom');
+    var developmentBubble = document.querySelector('.fw-hint__bubble--top');
+    var fwWrap = document.querySelector('.fw-pill');
     var currentCat = 'footwear';
-    var wantedCat = new URLSearchParams(window.location.search).get('cat');
-    if (wantedCat && document.querySelector('.projects-filter__pill[data-cat="' + wantedCat + '"]')) {
-      currentCat = wantedCat;
-    }
     var GAP = 24;
     var INSET = 24;
 
@@ -68,14 +84,29 @@ layout: kendra_default
     }
 
     function layout() {
-      document.body.classList.toggle('footwear-active', currentCat !== 'textile');
+      document.body.classList.toggle('footwear-active', currentCat !== 'textile' && currentCat !== 'development');
+      if (designBubble) {
+        designBubble.classList.toggle('is-selected', currentCat === 'footwear');
+        designBubble.setAttribute('aria-pressed', currentCat === 'footwear' ? 'true' : 'false');
+      }
+      // The FW button stays filled while Development is open, since that is still the FW section.
+      if (fwWrap) {
+        fwWrap.classList.toggle('is-selected', currentCat === 'footwear' || currentCat === 'development');
+      }
+      if (developmentBubble) {
+        developmentBubble.classList.toggle('is-selected', currentCat === 'development');
+        developmentBubble.setAttribute('aria-pressed', currentCat === 'development' ? 'true' : 'false');
+      }
       var width = field.clientWidth;
       var visible = items.filter(function (el) {
-        return el.dataset.category === currentCat;
+        return (el.dataset.view || el.dataset.category) === currentCat;
       });
       items.forEach(function (el) {
         el.classList.toggle('is-out', visible.indexOf(el) === -1);
       });
+      empty.textContent = currentCat === 'development'
+        ? 'Development work coming soon.'
+        : 'More footwear & material design work coming soon.';
       empty.hidden = visible.length > 0;
 
       var cols = columnsFor(width);
@@ -146,6 +177,25 @@ layout: kendra_default
       });
     });
 
+    // The Design bubble marks the Footwear & Materials page as the one selected.
+    if (designBubble) {
+      // Design is the Footwear & Materials page you are already on: it stays here.
+      designBubble.addEventListener('click', function () {
+        pills.forEach(function (p) { p.classList.toggle('is-active', p.dataset.cat === 'footwear'); });
+        currentCat = 'footwear';
+        layout();
+      });
+    }
+
+    // The Development bubble opens the Development view in place, under the same buttons.
+    if (developmentBubble) {
+      developmentBubble.addEventListener('click', function () {
+        pills.forEach(function (p) { p.classList.remove('is-active'); });
+        currentCat = 'development';
+        layout();
+      });
+    }
+
     var resizeTimer;
     window.addEventListener('resize', function () {
       clearTimeout(resizeTimer);
@@ -154,6 +204,8 @@ layout: kendra_default
 
     pills.forEach(function (p) { p.classList.toggle('is-active', p.dataset.cat === currentCat); });
     layout();
+    // The Footwear & Materials page shows its Development and Design buttons straight away.
+    if (currentCat === 'footwear') { showFwHint(); }
     requestAnimationFrame(function () { field.classList.add('is-ready'); });
   })();
 </script>
