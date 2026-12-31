@@ -218,6 +218,12 @@ projects:
       - url: "/assets/images/projects/spring-summer-material-trend/board-boot.jpg"
       - url: "/assets/images/projects/spring-summer-material-trend/board-ss26-overview.webp"
       - url: "/assets/images/projects/spring-summer-material-trend/board-ss26-stands.jpg"
+  - title: PREVIOUS SEASONAL MATERIAL TREND
+    category: trend
+    project_url: "/previous-seasonal-material-trend/"
+    hover_color: "#9fb8cf"
+    cutout_image_url: "/assets/images/cutouts/previous-seasonal-material-trend-grey.webp"
+    spotlight_image_url: "/assets/images/cutouts/previous-seasonal-material-trend-grey.webp"
   - title: FW28 Seasonal Trend Imagery
     category: trend
     project_url: "/fall-winter-material-trend"
@@ -239,12 +245,6 @@ projects:
       - url: "/assets/images/projects/fall-winter-material-trend/rockin-rolled-goods.jpg"
       - url: "/assets/images/projects/fall-winter-material-trend/breathability-lightweight.jpg"
       - url: "/assets/images/projects/fall-winter-material-trend/fw26-boards.jpg"
-  - title: PREVIOUS SEASONAL MATERIAL TREND
-    category: trend
-    project_url: "/previous-seasonal-material-trend/"
-    hover_color: "#9fb8cf"
-    cutout_image_url: "/assets/images/cutouts/previous-seasonal-material-trend-grey.webp"
-    spotlight_image_url: "/assets/images/cutouts/previous-seasonal-material-trend-grey.webp"
   - title: Collision
     category: footwear
     project_url: "/ss28-collision/"
@@ -400,30 +400,3 @@ projects:
       - url: "/assets/images/projects/ss28/yard-icon/16.webp"
       - url: "/assets/images/projects/ss28/yard-icon/17.webp"
       - url: "/assets/images/projects/ss28/yard-icon/18.webp"
-  - title: Sock Trainer
-    category: footwear
-    project_url: "/private/"
-    hover_color: "#b8b8b8"
-    year: 2026
-    spotlight_image_url: "/assets/images/projects/placeholders/blank-tile.webp"
-    cutout_image_url: "/assets/images/projects/placeholders/blank-tile.webp"
-    images:
-      - url: "/assets/images/projects/placeholders/blank-tile.webp"
-  - title: Studio Trainer
-    category: footwear
-    project_url: "/private/"
-    hover_color: "#b8b8b8"
-    year: 2026
-    spotlight_image_url: "/assets/images/projects/placeholders/blank-tile.webp"
-    cutout_image_url: "/assets/images/projects/placeholders/blank-tile.webp"
-    images:
-      - url: "/assets/images/projects/placeholders/blank-tile.webp"
-  - title: UA x Soar Collab
-    category: footwear
-    project_url: "/private/"
-    hover_color: "#b8b8b8"
-    year: 2026
-    spotlight_image_url: "/assets/images/projects/placeholders/blank-tile.webp"
-    cutout_image_url: "/assets/images/projects/placeholders/blank-tile.webp"
-    images:
-      - url: "/assets/images/projects/placeholders/blank-tile.webp"

@@ -14,10 +14,10 @@ items:
   - {kind: "image", src: "/assets/images/projects/fall-winter-material-trend/layout/L07.webp", alt: "David_Leather_Expressions_pvi220225_David_leather_expressions_030", x: 720, y: 404, w: 250, rotate: 0.0, enlarge: true}
   - {kind: "image", src: "/assets/images/projects/fall-winter-material-trend/layout/L08.webp", alt: "Frumat_pvi220225_Frumat_004", x: 965, y: 733, w: 275, rotate: 0.0, enlarge: true}
   - {kind: "image", src: "/assets/images/projects/fall-winter-material-trend/layout/L09.webp", alt: "reflective running", x: 1478, y: 344, w: 272, rotate: 0.0, enlarge: true}
-  - {kind: "image", src: "/assets/images/projects/fall-winter-material-trend/concepts/after-dark-oasis.webp", alt: "After Dark Oasis", caption: "After Dark Oasis", x: 132, y: 151, w: 527, rotate: -1.74, enlarge: true}
-  - {kind: "image", src: "/assets/images/projects/fall-winter-material-trend/concepts/brutalist-luxe.webp", alt: "Brutalist Luxe + Conscious Comfort", caption: "Brutalist Luxe + Conscious Comfort", x: 983, y: 1112, w: 498, rotate: 2.02, enlarge: true}
-  - {kind: "image", src: "/assets/images/projects/fall-winter-material-trend/concepts/love-worn-denim.webp", alt: "Love Worn Denim + Thread Works", caption: "Love Worn Denim + Thread Works", x: 795, y: 2062, w: 510, rotate: 0.0, enlarge: true}
-  - {kind: "image", src: "/assets/images/projects/fall-winter-material-trend/concepts/tinted-translucence.webp", alt: "Tinted Translucence", caption: "Tinted Translucence", x: 1257, y: 3064, w: 506, rotate: 2.69, enlarge: true}
+  - {kind: "image", src: "/assets/images/projects/fall-winter-material-trend/concepts/after-dark-oasis.webp", alt: "After Dark Oasis", x: 132, y: 151, w: 527, rotate: -1.74, enlarge: true}
+  - {kind: "image", src: "/assets/images/projects/fall-winter-material-trend/concepts/brutalist-luxe.webp", alt: "Brutalist Luxe + Conscious Comfort", x: 983, y: 1112, w: 498, rotate: 2.02, enlarge: true}
+  - {kind: "image", src: "/assets/images/projects/fall-winter-material-trend/concepts/love-worn-denim.webp", alt: "Love Worn Denim + Thread Works", x: 795, y: 2062, w: 510, rotate: 0.0, enlarge: true}
+  - {kind: "image", src: "/assets/images/projects/fall-winter-material-trend/concepts/tinted-translucence.webp", alt: "Tinted Translucence", x: 1257, y: 3064, w: 506, rotate: 2.69, enlarge: true}
   - {kind: "image", src: "/assets/images/projects/fall-winter-material-trend/layout/L10.webp", alt: "ERL_erl_clothing_erl_clothing_1788339715", x: 1994, y: 1357, w: 273, rotate: 0.0, enlarge: true}
   - {kind: "image", src: "/assets/images/projects/fall-winter-material-trend/layout/L11.webp", alt: "@kith_instagram_kith_1774441834", x: 1528, y: 1064, w: 330, rotate: 0.0, enlarge: true}
   - {kind: "image", src: "/assets/images/projects/fall-winter-material-trend/layout/L12.webp", alt: "SHEPHERD_INC._Shepherd_x_NAO_6883", x: 1785, y: 1524, w: 250, rotate: 0.0, enlarge: true}

@@ -77,7 +77,62 @@ layout: kendra_default_no_footer
   body.pan-plain .pan-hint {
     color: #1a1a1a;
   }
+  /* Mist overlay: a page can set `overlay:` in its front matter to show a
+     full-window veil with a description. Clicking anywhere clears it. */
+  .pan-mist {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(232, 232, 232, 0.74);
+    -webkit-backdrop-filter: blur(7px);
+    backdrop-filter: blur(7px);
+    cursor: pointer;
+    transition: opacity 0.7s ease, visibility 0.7s;
+  }
+  .pan-mist.is-gone {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .pan-mist__card {
+    width: min(480px, 84vw);
+    padding: 0 24px;
+    text-align: center;
+    font-family: 'Raleway', sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+    color: #1a1a1a;
+  }
+  .pan-mist__text {
+    margin: 0;
+  }
+  .pan-mist__more {
+    margin-top: 0.9em;
+  }
+  .pan-mist__hint {
+    margin: 27.5px 0 0;
+    font-family: 'acumin-variable', sans-serif;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    color: #1a1a1a;
+  }
+  .pan-mist .hint-touch { display: none; }
+  @media (pointer: coarse) {
+    .pan-mist .hint-mouse { display: none; }
+    .pan-mist .hint-touch { display: inline; }
+  }
+  .pan-mist__cta {
+    margin: 27.5px 0 0;
+    font-family: 'acumin-variable', sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
   .pan-hint {
+    z-index: 11; /* stays readable above the mist */
     position: absolute;
     top: 14px;
     left: 50%;
@@ -115,6 +170,17 @@ layout: kendra_default_no_footer
   </style>
   <p class="pan-hint"><span class="hint-mouse">drag to move · scroll to zoom</span><span class="hint-touch">one finger to move · pinch to zoom</span></p>
 </div>
+
+{% if page.overlay %}
+<div class="pan-mist" id="pan-mist" role="button" tabindex="0" aria-label="Close description">
+  <div class="pan-mist__card">
+    <p class="pan-mist__text">{{ page.overlay | strip }}</p>
+    {% if page.overlay_more %}<p class="pan-mist__text pan-mist__more">{{ page.overlay_more | strip }}</p>{% endif %}
+    <p class="pan-mist__hint"><span class="hint-mouse">drag to move · scroll to zoom</span><span class="hint-touch">one finger to move · pinch to zoom</span></p>
+    <p class="pan-mist__cta">click to explore</p>
+  </div>
+</div>
+{% endif %}
 
 <div class="photo-zoom" id="pan-photo" hidden>
   <img src="" alt="">
@@ -452,6 +518,16 @@ layout: kendra_default_no_footer
       var p = boardPoint(e.clientX, e.clientY);
       pushAt(p.x, p.y, PUSH);
     });
+
+    // Mist overlay: a click anywhere (or Enter/Space) clears it.
+    var mist = document.getElementById('pan-mist');
+    if (mist) {
+      var clearMist = function () { mist.classList.add('is-gone'); };
+      mist.addEventListener('click', clearMist);
+      mist.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); clearMist(); }
+      });
+    }
 
     // Images load after the layout, so fit once they are in.
     window.addEventListener('load', function () { fit(); measureScatter(); });
