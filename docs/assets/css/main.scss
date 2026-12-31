@@ -2121,8 +2121,7 @@ body.footwear-active .float-backdrop::after {
   margin: 0 0 1.5em;
 }
 
-// Works hub: two buttons in the Projects button style, one to the older works and
-// one to the password-protected unreleased works.
+// Works hub: a button in the Projects button style, to the older works.
 .works-hub {
   padding: 0 0 3em;
 }
@@ -2137,31 +2136,6 @@ body.footwear-active .float-backdrop::after {
 .works-hub .projects-filter__pill {
   font-weight: 800 !important;
   text-decoration: none;
-}
-
-// The Unreleased box is taller, with the password note inside it under the label.
-.works-hub__unreleased {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 14px 22px 12px;
-}
-
-.works-hub__label {
-  display: block;
-}
-
-.works-hub__sub {
-  display: block;
-  margin-top: 6px;
-  font-family: 'acumin-variable', sans-serif;
-  font-variation-settings: 'wght' 800, 'wdth' 100, 'slnt' 0;
-  font-weight: 800 !important;
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: inherit;
-  opacity: 0.85;
 }
 
 // Password-gated private page: the content is encrypted in the repo and only renders after unlocking.
